@@ -24,7 +24,7 @@ const GoalSetting: React.FC<GoalSettingProps> = ({ theme, onGoalSet }) => {
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.surface }]}>
       <View style={styles.header}>
-        <Ionicons name="target" size={20} color="#f97316" />
+        <Ionicons name="flag" size={20} color="#f97316" />
         <Text style={[styles.title, { color: theme.colors.text }]}>
           ตั้งเป้าหมาย
         </Text>

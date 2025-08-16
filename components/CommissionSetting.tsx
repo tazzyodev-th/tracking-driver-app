@@ -22,7 +22,7 @@ const CommissionSetting: React.FC<CommissionSettingProps> = ({
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.surface }]}>
       <View style={styles.header}>
-        <Ionicons name="percent" size={20} color="#a855f7" />
+        <Ionicons name="help-circle" size={20} color="#a855f7" />
         <Text style={[styles.title, { color: theme.colors.text }]}>
           ค่าคอมมิชชั่น
         </Text>

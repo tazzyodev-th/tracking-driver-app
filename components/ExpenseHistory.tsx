@@ -19,25 +19,30 @@ const ExpenseHistory: React.FC<ExpenseHistoryProps> = ({ theme, expenses, onRemo
         ประวัติค่าใช้จ่าย
       </Text>
       
-      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-        <View style={styles.expensesList}>
-          {expenses.map((expense) => (
-            <View key={expense.id} style={[styles.expenseItem, { backgroundColor: '#fee2e2' }]}>
-              <View style={styles.expenseInfo}>
+      <ScrollView 
+        style={styles.scrollView} 
+        showsVerticalScrollIndicator={true}
+        nestedScrollEnabled={true}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {expenses.map((expense) => (
+          <View key={expense.id} style={[styles.expenseItem, { backgroundColor: '#fee2e2' }]}>
+            <View style={styles.expenseInfo}>
+              <View style={styles.expenseRow}>
                 <Text style={styles.expenseDescription}>{expense.description}</Text>
                 <Text style={styles.expenseDetails}>
                   {formatCurrency(expense.amount)} • {expense.timestamp}
                 </Text>
               </View>
-              <TouchableOpacity
-                onPress={() => onRemoveExpense(expense.id)}
-                style={styles.removeButton}
-              >
-                <Ionicons name="trash" size={16} color="#ef4444" />
-              </TouchableOpacity>
             </View>
-          ))}
-        </View>
+            <TouchableOpacity
+              onPress={() => onRemoveExpense(expense.id)}
+              style={styles.removeButton}
+            >
+              <Ionicons name="trash" size={16} color="#ef4444" />
+            </TouchableOpacity>
+          </View>
+        ))}
       </ScrollView>
     </View>
   );
@@ -63,9 +68,9 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   scrollView: {
-    maxHeight: 160,
+    height: 280,
   },
-  expensesList: {
+  scrollContent: {
     gap: 8,
   },
   expenseItem: {
@@ -78,6 +83,11 @@ const styles = StyleSheet.create({
   expenseInfo: {
     flex: 1,
   },
+  expenseRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   expenseDescription: {
     fontWeight: '500',
     color: '#991b1b',
@@ -86,7 +96,6 @@ const styles = StyleSheet.create({
   expenseDetails: {
     fontSize: 12,
     color: '#991b1b',
-    marginTop: 2,
   },
   removeButton: {
     padding: 4,

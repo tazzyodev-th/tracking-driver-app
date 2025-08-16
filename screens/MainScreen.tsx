@@ -31,6 +31,8 @@ import ExpenseHistory from '../components/ExpenseHistory';
 import CommissionSetting from '../components/CommissionSetting';
 import FinancialSummary from '../components/FinancialSummary';
 import ProviderSelection from '../components/ProviderSelection';
+import HistoryScreen from '../components/HistoryScreen';
+import BackupRestore from '../components/BackupRestore';
 
 const MainScreen: React.FC = () => {
   const [theme, setTheme] = useState<Theme>(lightTheme);
@@ -39,6 +41,7 @@ const MainScreen: React.FC = () => {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [commissionRate, setCommissionRate] = useState(19);
+  const [showHistory, setShowHistory] = useState(false);
 
   // Load data on app start
   useEffect(() => {
@@ -147,6 +150,19 @@ const MainScreen: React.FC = () => {
   const commissionAmount = calculateCommission(totalEarnings, commissionRate);
   const finalAmount = calculateFinalAmount(totalEarnings, totalExpenses, commissionAmount);
 
+  // Show History Screen if showHistory is true
+  if (showHistory) {
+    return (
+      <HistoryScreen
+        theme={theme}
+        jobs={jobs}
+        expenses={expenses}
+        selectedProvider={selectedProvider}
+        onBack={() => setShowHistory(false)}
+      />
+    );
+  }
+
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <StatusBar 
@@ -158,13 +174,18 @@ const MainScreen: React.FC = () => {
         <Text style={[styles.headerTitle, { color: theme.colors.text }]}>
           Tracking Driver
         </Text>
-        <TouchableOpacity onPress={toggleTheme} style={styles.themeButton}>
-          <Ionicons 
-            name={theme.isDark ? 'sunny' : 'moon'} 
-            size={24} 
-            color={theme.colors.text} 
-          />
-        </TouchableOpacity>
+        <View style={styles.headerRight}>
+          <TouchableOpacity onPress={() => setShowHistory(true)} style={styles.historyButton}>
+            <Ionicons name="time" size={24} color={theme.colors.text} />
+          </TouchableOpacity>
+          <TouchableOpacity onPress={toggleTheme} style={styles.themeButton}>
+            <Ionicons 
+              name={theme.isDark ? 'sunny' : 'moon'} 
+              size={24} 
+              color={theme.colors.text} 
+            />
+          </TouchableOpacity>
+        </View>
       </View>
 
       <ScrollView 
@@ -223,6 +244,8 @@ const MainScreen: React.FC = () => {
               commissionAmount={commissionAmount}
               finalAmount={finalAmount}
             />
+
+            <BackupRestore theme={theme} />
           </>
         )}
       </ScrollView>
@@ -245,6 +268,13 @@ const styles = StyleSheet.create({
   headerTitle: {
     fontSize: 24,
     fontWeight: 'bold',
+  },
+  headerRight: {
+    flexDirection: 'row',
+    gap: 12,
+  },
+  historyButton: {
+    padding: 8,
   },
   themeButton: {
     padding: 8,

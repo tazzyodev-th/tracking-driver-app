@@ -19,23 +19,28 @@ const JobHistory: React.FC<JobHistoryProps> = ({ theme, jobs, onRemoveJob }) => 
         ประวัติงาน
       </Text>
       
-      <ScrollView style={styles.scrollView} showsVerticalScrollIndicator={false}>
-        <View style={styles.jobsList}>
-          {jobs.map((job) => (
-            <View key={job.id} style={[styles.jobItem, { backgroundColor: '#dcfce7' }]}>
-              <View style={styles.jobInfo}>
+      <ScrollView 
+        style={styles.scrollView} 
+        showsVerticalScrollIndicator={true}
+        nestedScrollEnabled={true}
+        contentContainerStyle={styles.scrollContent}
+      >
+        {jobs.map((job) => (
+          <View key={job.id} style={[styles.jobItem, { backgroundColor: '#dcfce7' }]}>
+            <View style={styles.jobInfo}>
+              <View style={styles.jobRow}>
                 <Text style={styles.jobPrice}>{formatCurrency(job.price)}</Text>
-                <Text style={styles.jobTime}>{job.timestamp}</Text>
+                <Text style={styles.jobTime}>• {job.timestamp}</Text>
               </View>
-              <TouchableOpacity
-                onPress={() => onRemoveJob(job.id)}
-                style={styles.removeButton}
-              >
-                <Ionicons name="trash" size={16} color="#ef4444" />
-              </TouchableOpacity>
             </View>
-          ))}
-        </View>
+            <TouchableOpacity
+              onPress={() => onRemoveJob(job.id)}
+              style={styles.removeButton}
+            >
+              <Ionicons name="trash" size={16} color="#ef4444" />
+            </TouchableOpacity>
+          </View>
+        ))}
       </ScrollView>
     </View>
   );
@@ -61,9 +66,9 @@ const styles = StyleSheet.create({
     marginBottom: 16,
   },
   scrollView: {
-    maxHeight: 160,
+    height: 280,
   },
-  jobsList: {
+  scrollContent: {
     gap: 8,
   },
   jobItem: {
@@ -76,6 +81,11 @@ const styles = StyleSheet.create({
   jobInfo: {
     flex: 1,
   },
+  jobRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
   jobPrice: {
     fontWeight: '500',
     color: '#166534',
@@ -84,7 +94,6 @@ const styles = StyleSheet.create({
   jobTime: {
     fontSize: 12,
     color: '#166534',
-    marginTop: 2,
   },
   removeButton: {
     padding: 4,

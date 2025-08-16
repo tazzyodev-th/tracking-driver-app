@@ -45,8 +45,15 @@ export const formatCurrency = (amount: number): string => {
 };
 
 export const formatTime = (date: Date): string => {
-  return date.toLocaleTimeString('th-TH', {
-    hour: '2-digit',
-    minute: '2-digit'
-  });
+  try {
+    return date.toLocaleTimeString('th-TH', {
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  } catch (error) {
+    // Fallback to a simple format if locale fails
+    const hours = date.getHours().toString().padStart(2, '0');
+    const minutes = date.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes}`;
+  }
 }; 

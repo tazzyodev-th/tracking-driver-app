@@ -3,6 +3,18 @@ import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-nativ
 import { Ionicons } from '@expo/vector-icons';
 import { Theme } from '../types';
 
+// Function to format current date
+const getCurrentDate = () => {
+  const today = new Date();
+  const options: Intl.DateTimeFormatOptions = { 
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric',
+    weekday: 'long'
+  };
+  return today.toLocaleDateString('th-TH', options);
+};
+
 interface JobInputProps {
   theme: Theme;
   onAddJob: (price: number) => void;
@@ -21,9 +33,14 @@ const JobInput: React.FC<JobInputProps> = ({ theme, onAddJob }) => {
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.surface }]}>
       <View style={styles.header}>
-        <Ionicons name="add-circle" size={20} color="#22c55e" />
-        <Text style={[styles.title, { color: theme.colors.text }]}>
-          บันทึกงาน
+        <View style={styles.titleContainer}>
+          <Ionicons name="add-circle" size={20} color="#22c55e" />
+          <Text style={[styles.title, { color: theme.colors.text }]}>
+            บันทึกงาน
+          </Text>
+        </View>
+        <Text style={[styles.dateText, { color: theme.colors.textSecondary }]}>
+          {getCurrentDate()}
         </Text>
       </View>
       
@@ -66,13 +83,22 @@ const styles = StyleSheet.create({
   },
   header: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 16,
+  },
+  titleContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   title: {
     fontSize: 18,
     fontWeight: '600',
     marginLeft: 8,
+  },
+  dateText: {
+    fontSize: 14,
+    fontWeight: '400',
   },
   inputContainer: {
     flexDirection: 'row',
